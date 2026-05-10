@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="main-content"
+    style="padding:40px;">
+
+        <div class="product-card"
+        style="
+        max-width:600px;
+        margin:auto;
+        padding:30px;
+        ">
+
+            <h1>Informasi Pembeli</h1>
+
+            <br>
+
+            <input
+            type="text"
+            id="nama"
+            placeholder="Nama Pembeli"
+            class="input-checkout">
+
+            <br><br>
+
+            <input
+            type="email"
+            id="email"
+            placeholder="Email Pembeli"
+            class="input-checkout">
+
+            <br><br>
+
+            <input
+            type="text"
+            id="nomor"
+            placeholder="Nomor HP"
+            class="input-checkout">
+
+            <br><br>
+
+            <textarea
+            id="alamat"
+            placeholder="Alamat Lengkap"
+            class="input-checkout">
+            </textarea>
+
+            <br><br>
+
+            <button
+            class="btn"
+            onclick="finalCheckout()">
+
+            Final Beli
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+function finalCheckout() {
+
+    const nama =
+    document.getElementById("nama").value;
+
+    const email =
+    document.getElementById("email/nomor").value;
+
+    const nomor =
+    document.getElementById("alamat").value;
+
+    const alamat =
+    document.getElementById("catatan").value;
+
+    if(
+        !nama ||
+        !email/nomor ||
+        !alamat ||
+        !alamat
+    ){
+        alert(
+        "Isi semua data dulu!"
+        );
+        return;
+    }
+
+    const keranjang =
+    JSON.parse(
+    localStorage.getItem("keranjang")
+    ) || [];
+
+    const pesanan = {
+        nama,
+        email,
+        nomor,
+        alamat,
+        produk: keranjang,
+        tanggal:
+        new Date().toLocaleString()
+    };
+
+    let databasePesanan =
+    JSON.parse(
+    localStorage.getItem("pesanan")
+    ) || [];
+
+    databasePesanan.push(
+    pesanan
+    );
+
+    localStorage.setItem(
+        "pesanan",
+        JSON.stringify(
+        databasePesanan
+        )
+    );
+
+    // kosongkan keranjang
+    localStorage.removeItem(
+    "keranjang"
+    );
+
+    alert(
+    "Pesanan berhasil dibuat!"
+    );
+
+    window.location.href =
+    "index.html";
+}
+
+</script>
+
+</body>
+</html>

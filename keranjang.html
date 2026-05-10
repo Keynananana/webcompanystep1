@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                Berkah Wangi Store<span>Parfume</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="testimoni.html">Testimoni</a></li>
+                <li><a href="developer.html">Developer</a></li>
+
+                <li>
+                    <a href="keranjang.html" class="cart-icon">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-content" style="padding:40px;">
+        <h1>Keranjang Belanja</h1>
+
+        <div id="listKeranjang"></div>
+
+        <h2 id="totalHarga">
+            Total: Rp 0
+        </h2>
+
+        <button
+        class="btn"
+        style="margin-top:20px;"
+        onclick="window.location.href='checkout.html'">
+
+        Beli Sekarang
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+function tampilKeranjang() {
+
+    let keranjang =
+    JSON.parse(localStorage.getItem("keranjang")) || [];
+
+    const list =
+    document.getElementById("listKeranjang");
+
+    list.innerHTML = "";
+
+    let total = 0;
+
+    keranjang.forEach((item, index) => {
+
+        // jumlah default
+        if (!item.jumlah) {
+            item.jumlah = 1;
+        }
+
+        const hargaAngka =
+        parseInt(item.harga.replace(".", ""));
+
+        const subtotal =
+        hargaAngka * item.jumlah;
+
+        total += subtotal;
+
+        list.innerHTML += `
+        <div class="product-card"
+        style="padding:20px;margin-bottom:20px;">
+
+            <h2>${item.nama}</h2>
+
+            <p>${item.deskripsi}</p>
+
+            <h3>Isi: ${item.isi}</h3>
+
+            <h3>Ukuran:
+            ${item.ukuran}</h3>
+
+            <h3>
+            Harga:
+            Rp ${item.harga}
+            </h3>
+
+            <div style="
+            display:flex;
+            gap:10px;
+            align-items:center;
+            margin-top:15px;
+            ">
+
+                <button class="btn"
+                onclick="kurangJumlah(${index})">
+                -
+                </button>
+
+                <span>
+                    ${item.jumlah}
+                </span>
+
+                <button class="btn"
+                onclick="tambahJumlah(${index})">
+                +
+                </button>
+
+            </div>
+
+            <h3 style="margin-top:15px;">
+            Subtotal:
+            Rp ${subtotal.toLocaleString("id-ID")}
+            </h3>
+
+            <button
+            class="btn"
+            style="
+            background:red;
+            margin-top:15px;"
+            onclick="hapusProduk(${index})">
+
+            Hapus Produk
+            </button>
+
+        </div>
+        `;
+    });
+
+    document.getElementById(
+    "totalHarga"
+    ).innerText =
+    "Total: Rp " +
+    total.toLocaleString("id-ID");
+
+    localStorage.setItem(
+        "keranjang",
+        JSON.stringify(keranjang)
+    );
+}
+
+
+// tambah jumlah
+function tambahJumlah(index){
+
+    let keranjang =
+    JSON.parse(localStorage.getItem("keranjang"));
+
+    keranjang[index].jumlah++;
+
+    localStorage.setItem(
+        "keranjang",
+        JSON.stringify(keranjang)
+    );
+
+    tampilKeranjang();
+}
+
+
+// kurang jumlah
+function kurangJumlah(index){
+
+    let keranjang =
+    JSON.parse(localStorage.getItem("keranjang"));
+
+    if(
+    keranjang[index].jumlah > 1
+    ){
+        keranjang[index].jumlah--;
+    }
+
+    localStorage.setItem(
+        "keranjang",
+        JSON.stringify(keranjang)
+    );
+
+    tampilKeranjang();
+}
+
+
+// hapus produk
+function hapusProduk(index){
+
+    let keranjang =
+    JSON.parse(localStorage.getItem("keranjang"));
+
+    keranjang.splice(index, 1);
+
+    localStorage.setItem(
+        "keranjang",
+        JSON.stringify(keranjang)
+    );
+
+    tampilKeranjang();
+}
+
+
+tampilKeranjang();
+
+</script>
+
+</body>
+
+<script src="script.js"></script>
+
+</html>
